@@ -7,7 +7,7 @@ tags:
   - ci-cd
 readTime: 4 min
 date: November 2026
-order: 2
+order: 3
 excerpt: How moving our test suite to a custom self-hosted cloud server eliminated setup delays, slashed compute costs, and cleaned up noisy pull request feedback.
 ---
 
