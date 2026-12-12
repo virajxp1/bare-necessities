@@ -6,7 +6,7 @@ tags:
   - launch
   - react-native
   - supabase
-readTime: 8 min
+readTime: 7 min
 date: December 2026
 order: 1
 excerpt: Tiffin is a social app for home cooking. How two of us and a team of coding agents shipped it in five weeks, and the systems that made that safe.
@@ -34,51 +34,12 @@ you agree, and you pick the food up yourself. That kept us out of payments,
 refunds and delivery, and let us spend the time on what makes a neighborhood
 food app work: trust, discovery and conversation.
 
-## Cooks are the product
-
-Buyers come for the food, but they stay for specific cooks. A cook's page
-shows their rating, plates claimed, credentials like a food handler
-certificate, perks like extra pesto, and their menu next to their posts.
-
-Listing food takes five short steps. The composer asks for cuisine, dietary
-tags, ingredients, storage and handling, and it requires an allergen answer,
-even if that answer is "None".
+Cooks are the heart of it. A cook's page shows their rating, plates claimed,
+credentials like a food handler certificate, perks like extra pesto, and their
+menu next to their posts.
 
 [![Three phone screens: a cook profile with ratings and perks, a map of cooks in Dallas–Fort Worth, and the New post screen explaining how listing works](/blog/tiffin-launch/04-cooks.jpg)](/blog/tiffin-launch/04-cooks.jpg)
 *A cook's profile, cooks on the map, and how listing works.*
-
-## How the launch went
-
-**iOS shipped fast.** The first TestFlight build crashed on launch, which we
-fixed and resubmitted. Version 1.0 went live on December 2. Version 1.1.0
-followed with Austin, New York City and share links, and 1.1.1 with fixes
-from the first days of real use.
-
-**Android is waiting on a rule, not on code.** The Android build is done and
-in internal testing. New Google Play accounts need a closed test with 12
-testers for 14 days before they can apply for production, so that's next.
-
-**The checklist isn't finished.** We kept one list of what had to be true in
-production, not merely merged, before a public release. It has 27 items, and
-launching didn't close all of them. Some of the work is built and waiting for
-a check on real devices. Examples include the age check Texas law now
-requires, hiding old messages from a blocked account, and the "I'm not a
-robot" check on iPhone.
-
-One item isn't an engineering question at all: which foods a home cook may
-legally sell. Cottage food rules differ by state; in New York, for example, they
-cover only shelf-stable foods. Cooks agree to follow their local rules when they start
-selling, and we're treating the full answer as legal work, not code.
-
-**Launch week was mostly listening.** On our Android test builds,
-notifications didn't arrive and the keyboard covered the chat box; both are
-fixed. A buyer's question could sit unanswered, so cooks now get one
-reminder. Following a cook offers alerts when they post food, and a sold-out
-dish offers a restock alert. Small copy changes now explain when to pay,
-what photos need, and when pickup closes, in the places people got confused.
-
-[![A link preview card reading "Priya packed you a tiffin", with a tiffin carrier illustration](/blog/tiffin-launch/05-share-card.jpg)](/blog/tiffin-launch/05-share-card.jpg)
-*Shared links render a preview card and open the app when it's installed.*
 
 ## What I built
 
@@ -207,6 +168,22 @@ buyer's matches from 45% to 64%. In launch week I added the cook map, food
 and restock alerts, and reply reminders, and fixed Android notifications and
 the chat keyboard.
 
+## How the launch went
+
+**iOS shipped fast.** The first TestFlight build crashed on launch, which we
+fixed and resubmitted. Version 1.0 went live on December 2. Version 1.1.0
+followed with Austin, New York City and share links, and 1.1.1 with fixes
+from the first days of real use.
+
+**Android is in closed beta.** The Android app is built and running on
+testers' phones now. Google Play opens to the public once a new app finishes
+a closed test, so this is the best time to get in early:
+[join the Android beta](https://play.google.com/apps/testing/com.tiffinapp.tiffin)
+with your Google account, then install Tiffin from Play.
+
+[![A link preview card reading "Priya packed you a tiffin", with a tiffin carrier illustration](/blog/tiffin-launch/05-share-card.jpg)](/blog/tiffin-launch/05-share-card.jpg)
+*Shared links render a preview card and open the app when it's installed.*
+
 ## How we worked
 
 About three in four pull requests were written with a coding agent in a
@@ -228,7 +205,11 @@ with real users.
 
 ## What's next
 
-Android, once it clears Google Play's closed test. Then the rest of the launch
-checklist, more cities, and the first cooks and neighbors who use it every
-week. Tiffin is on the [App Store](https://apps.apple.com/app/id6838506788)
-and the [web](https://tiffin-app-web.web.app).
+More cities, Google Play for everyone, and the first cooks and neighbors who
+use Tiffin every week. Come cook with us.
+
+**Try Tiffin**
+
+- **iPhone:** [Download on the App Store](https://apps.apple.com/app/id6838506788)
+- **Android:** [Join the closed beta](https://play.google.com/apps/testing/com.tiffinapp.tiffin)
+- **Web:** [tiffin-app-web.web.app](https://tiffin-app-web.web.app)
