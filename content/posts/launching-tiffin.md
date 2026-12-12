@@ -6,7 +6,7 @@ tags:
   - launch
   - react-native
   - supabase
-readTime: 9 min
+readTime: 8 min
 date: December 2026
 order: 1
 excerpt: Tiffin is a social app for home cooking. How two of us and a team of coding agents shipped it in five weeks, and the systems that made that safe.
@@ -33,27 +33,6 @@ Tiffin doesn't take payments. You pay the cook directly, however the two of
 you agree, and you pick the food up yourself. That kept us out of payments,
 refunds and delivery, and let us spend the time on what makes a neighborhood
 food app work: trust, discovery and conversation.
-
-## We deleted the checkout
-
-The first version of Tiffin was a structured marketplace: timed listings,
-seller acceptance, inventory, counteroffers, pickup codes. It was well built
-and well tested, and it was the wrong shape.
-
-Home cooking isn't a cart. People want to ask whether the dressing can come
-on the side, whether there's a nut-free batch, whether 6:30 works instead of
-6. Every one of those questions was turning into a feature request against
-the order flow.
-
-So in mid-November, Sahil retired structured ordering. Asking about a dish
-now opens a chat pinned to that listing. The cook marks a plate claimed, and
-both people leave a review that stays hidden until the other one does.
-
-[![Two phone screens: a chat with a cook about pesto farfalle, and the Inbox showing a chickpea bowl claimed by the buyer](/blog/tiffin-launch/03-handoff.jpg)](/blog/tiffin-launch/03-handoff.jpg)
-*The handoff: ask in chat, agree on a time, and the claim shows up in your Inbox.*
-
-It was the most important product decision of the build, and I'm glad we
-made it before launch instead of after.
 
 ## Cooks are the product
 
