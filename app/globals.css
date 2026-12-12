@@ -1518,6 +1518,32 @@ hr {
 .li-prose--inverse strong {
   color: var(--paper);
 }
+.li-prose--article p:has(> img) {
+  margin-top: 2.25rem;
+  margin-bottom: 2.25rem;
+}
+.li-prose--article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-2);
+}
+.li-prose--article img + em {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+@media (min-width: 1100px) {
+  .li-prose--article p:has(> img) {
+    width: min(960px, calc(100vw - 160px));
+  }
+}
 .li-prose blockquote {
   margin: 1.6rem 0;
   padding: 0 0 0 1rem;
