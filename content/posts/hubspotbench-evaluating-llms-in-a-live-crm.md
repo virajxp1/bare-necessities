@@ -7,7 +7,7 @@ tags:
   - hubspot
 readTime: 3 min
 date: December 2026
-order: 1
+order: 2
 excerpt: A short summary of HubSpotBench, the live CRM benchmark my team at HubSpot built and contributed to Fireworks' Specialized Intelligence Index.
 ---
 

@@ -7,7 +7,7 @@ tags:
   - productivity
 readTime: 5 min
 date: November 2026
-order: 2
+order: 3
 excerpt: How we built a custom planning app for our budget, guests, and seating, and made every painful decision as easy as telling an AI agent what to change.
 ---
 
