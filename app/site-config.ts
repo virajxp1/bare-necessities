@@ -2,8 +2,12 @@ import { siteDescription, siteName, siteTitle } from "./site-metadata";
 
 const defaultSiteUrl = "https://bare-necessities.studio";
 
+// GitHub Pages reports base_url as http:// even though the site serves over
+// HTTPS. Canonicals and the sitemap must use https or Google indexes the
+// wrong scheme.
 function normalizeSiteUrl(url: string) {
-  return url.endsWith("/") ? url.slice(0, -1) : url;
+  const https = url.replace(/^http:\/\//, "https://");
+  return https.endsWith("/") ? https.slice(0, -1) : https;
 }
 
 export const siteConfig = {
