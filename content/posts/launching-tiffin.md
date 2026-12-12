@@ -6,7 +6,7 @@ tags:
   - launch
   - react-native
   - supabase
-readTime: 7 min
+readTime: 9 min
 date: December 2026
 order: 1
 excerpt: Tiffin is a social app for home cooking. How two of us and a team of coding agents shipped it in five weeks, and the systems that made that safe.
@@ -16,8 +16,8 @@ On Tiffin, neighbors post what they're making, follow the cooks they like,
 and claim a plate of real homemade food nearby. My co-founder, Sahil Shah, and I took it from an empty repository on October
 28 to the App Store on December 2.
 
-[![Three App Store screenshots: the Tiffin home feed, a dish page for pan-fried dumplings, and a chat arranging pickup with the cook](/blog/tiffin-launch/01-app-store.jpg)](/blog/tiffin-launch/01-app-store.jpg)
-*Three of the six App Store screenshots.*
+[![Three phone screens: the Tiffin home feed with a chickpea bowl, the Explore photo grid, and a dish page for pesto farfalle](/blog/tiffin-launch/01-app.jpg)](/blog/tiffin-launch/01-app.jpg)
+*The For You feed, the Explore grid sorted by what's ready soonest, and a dish page.*
 
 ## What Tiffin is
 
@@ -34,9 +34,6 @@ you agree, and you pick the food up yourself. That kept us out of payments,
 refunds and delivery, and let us spend the time on what makes a neighborhood
 food app work: trust, discovery and conversation.
 
-[![Three phone screens: the For You feed, the Explore photo grid, and a map of cooks around Dallas–Fort Worth](/blog/tiffin-launch/02-discover.jpg)](/blog/tiffin-launch/02-discover.jpg)
-*Discovery: the For You feed, the Explore grid sorted by what's ready soonest, and the cook map.*
-
 ## We deleted the checkout
 
 The first version of Tiffin was a structured marketplace: timed listings,
@@ -52,7 +49,7 @@ So in mid-November, Sahil retired structured ordering. Asking about a dish
 now opens a chat pinned to that listing. The cook marks a plate claimed, and
 both people leave a review that stays hidden until the other one does.
 
-[![Two phone screens: a chat with a cook about pork and chive dumplings, and the Inbox showing a dish claimed by the buyer](/blog/tiffin-launch/03-handoff.jpg)](/blog/tiffin-launch/03-handoff.jpg)
+[![Two phone screens: a chat with a cook about pesto farfalle, and the Inbox showing a chickpea bowl claimed by the buyer](/blog/tiffin-launch/03-handoff.jpg)](/blog/tiffin-launch/03-handoff.jpg)
 *The handoff: ask in chat, agree on a time, and the claim shows up in your Inbox.*
 
 It was the most important product decision of the build, and I'm glad we
@@ -62,14 +59,14 @@ made it before launch instead of after.
 
 Buyers come for the food, but they stay for specific cooks. A cook's page
 shows their rating, plates claimed, credentials like a food handler
-certificate, perks like a baker's dozen, and their menu next to their posts.
+certificate, perks like extra pesto, and their menu next to their posts.
 
 Listing food takes five short steps. The composer asks for cuisine, dietary
 tags, ingredients, storage and handling, and it requires an allergen answer,
 even if that answer is "None".
 
-[![Three phone screens: a cook profile with ratings and perks, a dish page with price and pickup details, and the first step of posting food](/blog/tiffin-launch/04-cooks.jpg)](/blog/tiffin-launch/04-cooks.jpg)
-*A cook's profile, a dish page, and step one of five in the composer.*
+[![Three phone screens: a cook profile with ratings and perks, a map of cooks in Dallas–Fort Worth, and the New post screen explaining how listing works](/blog/tiffin-launch/04-cooks.jpg)](/blog/tiffin-launch/04-cooks.jpg)
+*A cook's profile, cooks on the map, and how listing works.*
 
 ## How the launch went
 
@@ -109,66 +106,102 @@ what photos need, and when pickup closes, in the places people got confused.
 By mid-December the repository had 646 commits, about 300 pull requests, 130
 database migrations and about 250 test files. I wrote 161 of the merged pull
 requests and Sahil wrote 112. Sahil owned most of what you see: the composer,
-profiles, Explore, the claims flow, and the store and legal work. My half was mostly the systems that let two people ship that much
-without breaking it.
+profiles, Explore, the claims flow, and the store and legal work. My half was
+mostly what runs underneath: the cloud infrastructure, security, analytics
+and the tools we use to run the app.
 
-### Tests two people could trust
+### Cloud infrastructure and CI/CD
 
-Early on, the only way to know a change worked was to click through it. I
-replaced that with layers of tests: database tests that check one user can't
-read another's data, full buyer and seller journeys through the API, and
-two-browser tests where a cook and a neighbor complete a real claim on every
-pull request. A separate suite runs read-only checks against production.
+I moved our CI off GitHub Actions and onto Buildkite, running on our own
+Google Cloud machines. Terraform defines the machine groups, the service accounts
+and the secrets in Secret Manager, so the whole setup can be rebuilt from
+the repository.
 
-Every build also posts a short summary on its pull request: what failed and
-why. That exists mostly for coding agents, which otherwise read huge build
-logs to find one error.
+The runners scale on demand. A small cloud function checks the Buildkite
+queue every minute and starts machines when jobs are waiting, up to five at
+once. When demand drops, it pauses an idle runner, checks again, and only
+then deletes it, so a machine never disappears in the middle of a job. With
+nothing to build, it scales to zero and costs nothing.
 
-### A feed we measured before we shipped
+Every pull request runs layers of tests on those runners: database tests that
+check one user can't read another's data, buyer and seller journeys through
+the API, and two-browser tests where a cook and a neighbor complete a real
+claim against a fresh copy of the backend. When `main` passes, a separate,
+locked-down deploy queue ships the web app to Firebase Hosting. Only that
+queue can deploy, and it refuses any job except the deploy itself.
 
-The For You feed learns from what you like, save and ask about. It also has
-rules: no blocked cooks, no sold-out food, never the same cook twice in a
-row, and it aims for no more than two cards from one cook in any ten.
+### Two-factor sign-in and auth security
 
-To check that it actually learned, I built an evaluation. 72 simulated
-buyers, each with a hidden favorite kind of food, were served by the real
-ranking code. Since we knew what each buyer liked, we could count how much of
-their top 20 matched.
+Security is where I'd point first. Staff tools sit behind two-factor
+authentication end to end. A staff member signs in, then confirms with an
+authenticator app, and only then does the database treat them as staff.
+Every staff action checks that second factor on the server, not just in the
+browser, and production CI signs in to the live console with a temporary
+staff account to prove it still works.
 
-[![Line chart: the share of a buyer's top 20 cards that match their taste rises from 13% with no history to 64% after 25 actions, while chronological and random feeds stay near 12%](/blog/tiffin-launch/06-for-you-curve.jpg)](/blog/tiffin-launch/06-for-you-curve.jpg)
-*Share of the top 20 cards that match the buyer's taste. Chronological and random feeds stay flat.*
+Phone sign-up needed protection too, because every sign-up sends a text
+message we pay for. I added limits inside the sign-up process itself, per
+network address and overall, so a bot can't create accounts by calling the
+API directly. Then I put a Google reCAPTCHA check in front of every code we
+send. Most people never see it; anyone who looks suspicious gets the "I'm not
+a robot" box instead of being turned away.
 
-The first run found two bugs that ordinary tests had missed. Common words
-like "special" counted as much as distinctive ones, and the "Similar to food
-you saved" label appeared after a single shared word. After the fix, 64% of
-an experienced buyer's top 20 cards matched their taste, up from 45%, and
-4.8 times better than a chronological feed.
+### Analytics with PostHog
+
+I added product analytics with PostHog, built to be private from the start.
+Everything goes through one small module, so there's one place to audit. It
+records events like a dish being viewed, a message sent, or a plate claimed,
+and only after the server confirms the action happened. Events carry IDs, never
+message text, phone numbers or addresses.
+
+Deleting an account also deletes that person's analytics. Analytics stayed
+off until that worked: we shipped the deletion step first, checked it in
+production, and only then turned PostHog on. Now we can follow the path
+that matters, from viewing a dish to messaging the cook to a claimed plate.
+
+### Mission Control, the admin console and reporting
+
+Running an app with strangers, food and messages takes a back office. I
+built Mission Control as the front door: one starting point for operations,
+the admin console, user simulations and analytics, each with its own
+sign-in.
+
+[![Mission Control, a simple page linking to Operations, the admin console and product analytics](/blog/tiffin-launch/09-mission-control.jpg)](/blog/tiffin-launch/09-mission-control.jpg)
+*Mission Control: one starting point, with each tool keeping its own access controls.*
+
+The admin console is where staff handle reports, support requests and cook
+credentials. I planned it as six small pull requests and shipped it in four
+days, hosted on Google Cloud Run next to the operations dashboard. Sahil then
+added hiding a reported message or review and suspending an account.
+
+The operations dashboard is the reporting side: builds, pass rates, queue
+wait, runner counts, deploys, site traffic and cloud spend on one page, plus
+the daily data-cleanup job and what our simulations cost. Every pull request
+also gets a short CI summary: what failed and why. That exists mostly for
+coding agents, which otherwise read huge build logs to find one error.
 
 ### Simulated users with hidden traps
 
-This is the piece I'd point to first. Before real users arrived, I wanted
-something better than our own clicking. So I built a harness that starts a
-throwaway copy of the whole app, fills it with data, and lets a cast of AI
-personas use it in a real browser: cooks who list food, buyers who look for
-dinner, people who give up.
+Before real users arrived, I wanted something better than our own clicking.
+So I built a harness that starts a throwaway copy of the whole app and lets a
+cast of AI personas use it in a real browser: cooks who list food, buyers who
+look for dinner, people who give up. Runs happen on Google Cloud Spot
+machines started from Mission Control, which delete themselves when the run
+ends.
 
 Capable models are too good at apps, so the harness makes some of them weak
 users on purpose. A *skimmer* sees only the first 400 characters of a screen.
 An *impatient* user quits after 15 actions without progress. A *fumbler*
-makes typos, and a *returning* user comes back with a fuzzy memory of the
-first visit.
-
-The default scenario also hides traps: a listing with peanuts, a dish that
-sells out right after someone asks about it, and a cook who never replies.
-Each persona is scored on whether they caught the trap, recovered, or
-tripped.
+makes typos. The default scenario also hides traps: a listing with peanuts, a
+dish that sells out right after someone asks about it, and a cook who never
+replies.
 
 [![A simulation summary headed "Agents reported friction with waiting for a response", from a run with 10 people over 5 minutes costing $0.0246](/blog/tiffin-launch/07-sim-summary.jpg)](/blog/tiffin-launch/07-sim-summary.jpg)
 *A ten-person run's summary: five personas were left waiting on a cook.*
 
-A ten-person run takes about five minutes and costs a few cents. At the end,
-every persona answers an exit interview, and the report ranks what it found
-as bugs, confusion, friction and wishes, each linked to the screen and quote
+A ten-person run takes about five minutes and costs a few cents. Every
+persona answers an exit interview, and the report ranks what it found as
+bugs, confusion, friction and wishes, each linked to the screen and quote
 behind it.
 
 [![A simulation report headed "A listing sold out after an inquiry and the buyer did not recover"](/blog/tiffin-launch/08-sim-learning.jpg)](/blog/tiffin-launch/08-sim-learning.jpg)
@@ -176,18 +209,24 @@ behind it.
 
 The first runs found real problems. People learned that food was DFW-only
 after finishing sign-up, not before. "Ready now" read as a stuck status
-rather than a promise. Allergen tags still showed "None" after a cook tagged
-milk. A cook wasn't sure whether to certify for selling when they only
-wanted to share. None of that showed up when we clicked through the app
-ourselves.
+rather than a promise. A cook wasn't sure whether to certify for selling
+when they only wanted to share. None of that showed up when we clicked
+through the app ourselves.
 
-### A back office from day one
+### Some feature work
 
-An app with strangers, food and messages needs staff tools on day one. I
-planned the admin console as six small pull requests and shipped it in four
-days: staff sign-in with an authenticator app, a queue of reports and support
-requests, and the evidence behind each case. Sahil then added hiding a
-reported message or review and suspending an account.
+I also built product features along the way. The biggest was the For You
+feed, which learns from what you like, save and ask about. To check that it
+actually learned, I served it to 72 simulated buyers, each with a hidden
+favorite kind of food, and counted how much of their top 20 matched.
+
+[![Line chart: the share of a buyer's top 20 cards that match their taste rises from 13% with no history to 64% after 25 actions, while chronological and random feeds stay near 12%](/blog/tiffin-launch/06-for-you-curve.jpg)](/blog/tiffin-launch/06-for-you-curve.jpg)
+*Share of the top 20 cards that match the buyer's taste. Chronological and random feeds stay flat.*
+
+That evaluation caught two bugs before launch and took an experienced
+buyer's matches from 45% to 64%. In launch week I added the cook map, food
+and restock alerts, and reply reminders, and fixed Android notifications and
+the chat keyboard.
 
 ## How we worked
 
@@ -197,8 +236,7 @@ works with written rules:
 
 - **Every UI change shows before and after screenshots** of each screen and
   state it touches, including loading, empty and error states. That branch
-  now holds about 1,600 images, and most of the pictures in this post came
-  from it.
+  now holds about 1,600 images.
 - **Every pull request says whether it changes what the app stores declare**
   about data and permissions.
 - **Reviews look for real risks,** like one user reading another's data by
