@@ -178,8 +178,11 @@ from the first days of real use.
 **Android is in closed beta.** The Android app is built and running on
 testers' phones now. Google Play opens to the public once a new app finishes
 a closed test, so this is the best time to get in early:
-[join the Android beta](https://play.google.com/apps/testing/com.tiffinapp.tiffin)
-with your Google account, then install Tiffin from Play.
+
+1. Join the [Tiffin Testers Google Group](https://groups.google.com/g/tiffin-testers).
+2. Open the [Android beta link](https://play.google.com/apps/testing/com.tiffinapp.tiffin) with the same Google account and tap
+   "Become a tester".
+3. Install Tiffin from Google Play.
 
 [![A link preview card reading "Priya packed you a tiffin", with a tiffin carrier illustration](/blog/tiffin-launch/05-share-card.jpg)](/blog/tiffin-launch/05-share-card.jpg)
 *Shared links render a preview card and open the app when it's installed.*
@@ -211,5 +214,5 @@ use Tiffin every week. Come cook with us.
 **Try Tiffin**
 
 - **iPhone:** [Download on the App Store](https://apps.apple.com/app/id6838506788)
-- **Android:** [Join the closed beta](https://play.google.com/apps/testing/com.tiffinapp.tiffin)
+- **Android:** [Join the Google Group](https://groups.google.com/g/tiffin-testers), then [join the closed beta](https://play.google.com/apps/testing/com.tiffinapp.tiffin)
 - **Web:** [tiffin-app-web.web.app](https://tiffin-app-web.web.app)
