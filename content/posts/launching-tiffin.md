@@ -54,6 +54,9 @@ two things. Something that tells you what people struggle with, and the
 infrastructure to ship a fix with confidence. Together they make a small
 software factory: find a problem, fix it, prove it's fixed, ship it, repeat.
 
+[![The factory loop: Mission Control starts a simulation run on a Spot VM, the report ranks findings, the top finding becomes an issue and a pull request with a failing test, Buildkite CI runs layered tests, main deploys the web app, and a new run confirms the fix](/blog/tiffin-launch/02-factory-loop.jpg)](/blog/tiffin-launch/02-factory-loop.jpg)
+*The loop: simulate, find, fix, test, ship, then simulate again.*
+
 ### Simulated users: the part I'm proudest of
 
 Two founders clicking through their own app is a terrible test. We know where
@@ -142,6 +145,9 @@ minute and starts machines when jobs are waiting, up to five at once. When
 demand drops, it pauses an idle runner, checks again, and only then deletes
 it, so a machine never disappears mid-job. With nothing to build, it scales
 to zero and costs nothing.
+
+[![CI pipeline: a pull request goes into the Buildkite queue, a Cloud Function autoscaler checks the queue every minute and starts or deletes up to five Compute Engine runners, main deploys the web app, simulations share the runners' machine image, and Terraform defines it all](/blog/tiffin-launch/03-ci-pipeline.jpg)](/blog/tiffin-launch/03-ci-pipeline.jpg)
+*CI on our own machines. Terraform defines everything, and the simulations use the same image.*
 
 Every pull request runs layers of tests on those runners: database tests
 that check one user can't read another's data, buyer and seller journeys
