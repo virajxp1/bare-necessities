@@ -318,9 +318,8 @@ hr {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Living Index — scoped design language for the home page.
-   All styles below are gated behind `.li-root` so they don't
-   leak into the rest of the site.
+   Living Index — the design language for every page.
+   All styles below are gated behind `.li-root`.
    ───────────────────────────────────────────────────────────── */
 .li-root {
   --paper: #f2ede3;
@@ -352,7 +351,7 @@ hr {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* element resets within the home page */
+/* element resets within .li-root */
 .li-root h1,
 .li-root h2,
 .li-root h3,

@@ -2,6 +2,11 @@
 
 This folder defines the design system and content direction for the site.
 
+**Status:** these docs predate the May 2026 "Living Index" redesign. The colors,
+fonts, tokens and component styles here no longer match the site; use
+`app/globals.css` and `.impeccable.md` for those. The principles and voice
+guidance still apply.
+
 The docs are written to support implementation, not just inspiration. Each file should help answer a practical question during build-out.
 
 ## Documents

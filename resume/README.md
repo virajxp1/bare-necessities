@@ -31,8 +31,8 @@ resume/build.sh            # writes resume/out/resume.pdf and resume/out/resume-
 
 ## Rules for editing
 
-- **One page.** Check with `pdfinfo resume/out/resume.pdf | grep Pages`.
-- **No internal HubSpot names** (project, product, or system names). Describe what the thing does instead.
+- **One page**, which the layout is designed for. Check with `pdfinfo resume/out/resume.pdf | grep Pages`.
+- **No internal HubSpot names** (project, product, or system names), because the resume and this repo are public. Describe what the thing does instead.
 - **No vendor names in experience bullets**, and nothing that reads as criticism of a vendor. Braintrust appears only as a skill and in ForkFolio's stack.
 - **Clean job titles** so resume scanners can parse them. Put context in the bullets, not the title.
 - **Sound human.** Vary the verbs, vary bullet length, and avoid semicolon chains and stock phrases like "specializing in".

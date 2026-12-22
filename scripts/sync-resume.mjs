@@ -3,7 +3,7 @@
 //
 // The PDF is a build artifact, not part of the repo. When it hasn't been built
 // (e.g. CI or a fresh clone), we skip quietly and the download button simply
-// isn't rendered — see components/download-resume.tsx.
+// isn't rendered — see components/resume-link.tsx.
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 
