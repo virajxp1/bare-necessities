@@ -4,14 +4,13 @@ A minimalist personal portfolio and blog, built with Next.js. Designed to be cle
 
 ## Overview
 
-Oslo is a text-first, editorial site that showcases selected work and long-form writing. The visual system is documented in `docs/design/`.
+Oslo is a text-first, editorial site that showcases selected work and long-form writing. The visual system lives in `app/globals.css` and `.impeccable.md`.
 
 ## Tech Stack
 
 - [Next.js](https://nextjs.org/) 16 (App Router), React framework
 - [Tailwind CSS](https://tailwindcss.com/) v4, styling
-- [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) via `next/font/google`, body type
-- [Cabinet Grotesk](https://www.fontshare.com/fonts/cabinet-grotesk) via Fontshare, display type
+- Instrument Sans, Instrument Serif and JetBrains Mono via `next/font/google`
 
 UI primitives are hand-built from Tailwind against the design tokens in `app/globals.css`. If additional primitives are needed later, prefer [shadcn/ui](https://ui.shadcn.com/) (open source, built on Radix).
 
@@ -56,10 +55,10 @@ Routes:
 
 ## Design System
 
-See `docs/design/README.md` for the full system. Key documents:
+The current tokens and styles are in `app/globals.css`. `docs/design/` predates the May 2026 redesign; its principles and voice guidance still apply. Key documents:
 
-- `color-palette.md` : semantic color tokens
-- `typography.md` : type scale and font pairing
+- `color-palette.md` : retired color tokens
+- `typography.md` : retired type scale and font pairing
 - `layout-and-spacing.md` : containers and rhythm
 - `components.md` : component inventory
 - `page-blueprints.md` : per-page structure
