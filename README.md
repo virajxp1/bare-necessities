@@ -57,10 +57,10 @@ Routes:
 
 The current tokens and styles are in `app/globals.css`. `docs/design/` predates the May 2026 redesign; its principles and voice guidance still apply. Key documents:
 
-- `color-palette.md` : retired color tokens
+- `color-palette.md` : color tokens (retired)
 - `typography.md` : retired type scale and font pairing
 - `layout-and-spacing.md` : containers and rhythm
-- `components.md` : component inventory
+- `components.md` : component inventory (styles retired)
 - `page-blueprints.md` : per-page structure
 - `voice-and-content.md` : editorial voice and CTA labels
 
