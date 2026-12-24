@@ -76,7 +76,7 @@ export default function WorkPage() {
 
                 <div className="li-feature-panel__actions">
                   <Link className="li-btn li-btn--primary" href={`/work/${leadProject.slug}`}>
-                    Read project note <span className="li-arrow">↗</span>
+                    Read project note <span className="li-arrow">→</span>
                   </Link>
                   {leadProject.projectUrl ? (
                     <a

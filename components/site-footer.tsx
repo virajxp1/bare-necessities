@@ -1,16 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 export function SiteFooter() {
-  const pathname = usePathname();
-  if (pathname === "/") return null;
-
   return (
     <footer className="li-root li-foot li-foot--shell">
       <div className="li-foot__signature">
-        <span className="li-mono-eyebrow">Bare Necessities / Archive open</span>
+        <span className="li-mono-eyebrow">© 2026 · Viraj Parikh</span>
         <strong>A small archive of systems, notes, and tradeoffs worth keeping.</strong>
       </div>
       <span className="li-foot__links">

@@ -8,12 +8,9 @@ const links = [
   { href: "/work", label: "Work" },
   { href: "/blog", label: "Journal" },
   { href: "/about", label: "About" },
-  // Hosted resume PDF served from /resume.pdf. A <Link> is used so the
-  // GitHub Pages basePath is applied automatically when it is configured.
-  { href: "/resume.pdf", label: "Resume" },
 ];
 
-export function SiteNav() {
+export function SiteNav({ resumeHref = null }: { resumeHref?: string | null }) {
   const pathname = usePathname();
 
   return (
@@ -51,6 +48,11 @@ export function SiteNav() {
               </Link>
             );
           })}
+          {resumeHref ? (
+            <a href={resumeHref} target="_blank" rel="noopener noreferrer">
+              Résumé <span aria-hidden>↗</span>
+            </a>
+          ) : null}
         </div>
 
         <div className="li-nav__clock">Texas</div>

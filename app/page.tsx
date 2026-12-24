@@ -16,7 +16,7 @@ export default function Home() {
   const posts = getAllPosts().slice(0, 4);
 
   return (
-    <div className="li-root">
+    <div className="li-root li-page">
       {/* ── HERO ── */}
       <section className="li-hero">
         <div>
@@ -47,7 +47,7 @@ export default function Home() {
 
           <div className="li-hero__cta">
             <Link className="li-btn li-btn--primary" href="/work">
-              View work <span className="li-arrow">↗</span>
+              View work <span className="li-arrow">→</span>
             </Link>
             <Link className="li-btn" href="/blog">
               Read writing
@@ -193,20 +193,6 @@ export default function Home() {
           </p>
         )}
       </section>
-
-      {/* ── FOOT ── */}
-      <footer className="li-foot">
-        <span>© 2026 · Viraj Parikh</span>
-        <span className="li-foot__links">
-          <a href="https://github.com/virajxp1" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-          <a href="https://www.linkedin.com/in/vhparikh/" target="_blank" rel="noopener noreferrer">
-            LinkedIn ↗
-          </a>
-          <Link href="/about">Colophon →</Link>
-        </span>
-      </footer>
     </div>
   );
 }

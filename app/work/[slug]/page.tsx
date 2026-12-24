@@ -48,10 +48,21 @@ export default async function WorkProjectPage({
     <div className="li-root li-page">
       <section className="li-shell li-detail">
         <div className="li-detail__backbar">
-          <Link href="/work" className="li-backlink">
-            <span aria-hidden>←</span>
-            Work archive
-          </Link>
+          <nav className="li-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li aria-hidden>›</li>
+              <li>
+                <Link href="/work">Work</Link>
+              </li>
+              <li aria-hidden>›</li>
+              <li>
+                <span aria-current="page">{project.title}</span>
+              </li>
+            </ol>
+          </nav>
           <span className="li-mono-eyebrow">{project.year}</span>
         </div>
 

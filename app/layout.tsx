@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -42,22 +44,20 @@ export const viewport: Viewport = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"));
+  const basePath = process.env.PAGES_BASE_PATH ?? "";
+  const resumeHref = hasResume ? `${basePath}/resume.pdf` : null;
+
   return (
     <html lang="en" className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}>
-      <head>
-        <link
-          rel="preconnect"
-          href="https://api.fontshare.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap"
-        />
-      </head>
       <body className="min-h-full flex flex-col">
-        <SiteNav />
-        <main className="min-w-0">{children}</main>
+        <a href="#main-content" className="li-skip-link">
+          Skip to content
+        </a>
+        <SiteNav resumeHref={resumeHref} />
+        <main id="main-content" className="min-w-0 flex-1">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

@@ -17,7 +17,6 @@ export function ProjectRow({ project }: { project: ProjectMeta }) {
       <div className="li-archive-row__body">
         <div className="li-archive-row__meta">
           <span className={`li-status ${status.cls}`}>{status.label}</span>
-          <span>{project.tags.join(" · ")}</span>
         </div>
 
         <h3 className="li-archive-row__title">
