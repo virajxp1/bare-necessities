@@ -42,10 +42,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <div className="li-root li-page">
       <section className="li-shell li-detail">
         <div className="li-detail__backbar">
-          <Link href="/blog" className="li-backlink">
-            <span aria-hidden>←</span>
-            Journal
-          </Link>
+          <nav className="li-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li aria-hidden>›</li>
+              <li>
+                <Link href="/blog">Journal</Link>
+              </li>
+              <li aria-hidden>›</li>
+              <li>
+                <span aria-current="page">{post.title}</span>
+              </li>
+            </ol>
+          </nav>
           <span className="li-mono-eyebrow">{post.date}</span>
         </div>
 
