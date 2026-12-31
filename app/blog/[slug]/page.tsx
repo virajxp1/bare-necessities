@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/content/lib";
@@ -21,13 +22,11 @@ export async function generateMetadata({
     return { title: "Post not found · bare-necessities.studio" };
   }
 
-  return {
-    title: `${post.title} · bare-necessities.studio`,
-    description: post.excerpt,
-    alternates: {
-      canonical: `/blog/${slug}/`,
-    },
-  };
+  return pageMetadata(
+    `${post.title} · bare-necessities.studio`,
+    post.excerpt,
+    `/blog/${slug}/`,
+  );
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

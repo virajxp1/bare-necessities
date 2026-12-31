@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProject } from "@/content/lib";
@@ -22,13 +23,11 @@ export async function generateMetadata({
     return { title: "Project not found · bare-necessities.studio" };
   }
 
-  return {
-    title: `${project.title} · bare-necessities.studio`,
-    description: project.summary,
-    alternates: {
-      canonical: `/work/${slug}/`,
-    },
-  };
+  return pageMetadata(
+    `${project.title} · bare-necessities.studio`,
+    project.summary,
+    `/work/${slug}/`,
+  );
 }
 
 export default async function WorkProjectPage({
