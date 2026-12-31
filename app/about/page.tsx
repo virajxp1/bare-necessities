@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/page-metadata";
 import { Timeline } from "@/components/timeline";
 import { ResumeLink } from "@/components/resume-link";
 import { getTimeline } from "@/content/lib";
 
-export const metadata: Metadata = {
-  title: "About · bare-necessities.studio",
-  description: "A short bio and a timeline of chapters so far.",
-  alternates: {
-    canonical: "/about/",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "About · bare-necessities.studio",
+  "A short bio and a timeline of chapters so far.",
+  "/about/",
+);
 
 export default function AboutPage() {
   const chapters = getTimeline();

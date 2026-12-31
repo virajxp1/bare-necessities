@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/page-metadata";
 import Link from "next/link";
 import { ProjectRow } from "@/components/project-row";
 import { getAllProjects, getProject } from "@/content/lib";
 import { getProjectStatus, splitTitle } from "@/components/living-index/page-utils";
 
-export const metadata: Metadata = {
-  title: "Work · bare-necessities.studio",
-  description: "Selected projects, each with a short write-up and links to the live site or source.",
-  alternates: {
-    canonical: "/work/",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Work · bare-necessities.studio",
+  "Selected projects, each with a short write-up and links to the live site or source.",
+  "/work/",
+);
 
 export default function WorkPage() {
   const projects = getAllProjects()

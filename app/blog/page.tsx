@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/page-metadata";
 import Link from "next/link";
 import { getAllPosts } from "@/content/lib";
 
-export const metadata: Metadata = {
-  title: "Blog · bare-necessities.studio",
-  description: "Notes on what I'm building and learning.",
-  alternates: {
-    canonical: "/blog/",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Blog · bare-necessities.studio",
+  "Notes on what I'm building and learning.",
+  "/blog/",
+);
 
 export default function BlogIndex() {
   const posts = getAllPosts();

@@ -5,6 +5,7 @@ import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/goo
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { pageMetadata } from "@/app/page-metadata";
 import { siteConfig, siteUrl } from "@/app/site-config";
 
 const instrumentSans = Instrument_Sans({
@@ -29,11 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: siteConfig.title,
-  description: siteConfig.description,
-  alternates: {
-    canonical: "/",
-  },
+  ...pageMetadata(siteConfig.title, siteConfig.description, "/"),
 };
 
 export const viewport: Viewport = {
